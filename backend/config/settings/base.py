@@ -36,6 +36,12 @@ INSTALLED_APPS = [
     'corsheaders',
     'django_filters',
     'drf_spectacular',
+    
+    # My apps
+    'apps.accounts',
+    'apps.doctors',
+    'apps.scheduling',
+    'apps.appointments'
 ]
 
 MIDDLEWARE = [
@@ -141,3 +147,5 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
 }
+
+AUTH_USER_MODEL = "accounts.User"
