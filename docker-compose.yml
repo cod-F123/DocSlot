@@ -1,0 +1,41 @@
+services:
+
+  db:
+    image: postgres:16-alpine
+    container_name: docslot_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: docslot_db
+      POSTGRES_USER: docslot_user
+      POSTGRES_PASSWORD: docslot_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  
+  redis:
+    image: redis:7-alpine
+    container_name: docslot_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./backend
+    container_name: docslot_backend
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+    env_file:
+      - ./backend/.env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    command: python manage.py runserver 0.0.0.0:8000 --settings=config.settings.local
+
+
+volumes:
+  postgres_data:
