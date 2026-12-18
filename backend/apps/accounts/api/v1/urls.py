@@ -11,5 +11,5 @@ urlpatterns = [
     path('token/refresh/', TokenRefreshView.as_view()),
     
     # User Information
-    path('', views.UserApiView.as_view(), name="user"),
+    path('me/', views.UserApiView.as_view(), name="user"),
 ]
