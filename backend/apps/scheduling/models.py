@@ -142,4 +142,4 @@ class TimeSlot(models.Model):
             })
     
     def __str__(self):
-        return f"{self.doctor} | {self.date} ({self.start_time.strftime('%H:%M')} - {self.end_time.strftime('%H:%M')}) - {self.get_status_display()}"
+        return f"{self.doctor} | {self.date} ({self.start_time} - {self.end_time}) - {self.get_status_display()}"

@@ -36,6 +36,20 @@ services:
       - redis
     command: python manage.py runserver 0.0.0.0:8000 --settings=config.settings.local
 
+  worker:
+    build: ./backend
+    container_name: docslot_worker
+    volumes:
+      - ./backend:/app
+    env_file:
+      - path: "./backend/.env"
+        required: true
+    depends_on:
+      - backend
+      - redis
+    
+    command: celery -A config worker -l info
+
 
 volumes:
   postgres_data:
