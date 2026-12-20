@@ -16,6 +16,7 @@ class Appointment(models.Model):
         PENDING = 'PENDING', _('Pending Confirmation / Payment')
         CONFIRMED = 'CONFIRMED', _('Confirmed')
         COMPLETED = 'COMPLETED', _('Completed')
+        CANCELLED = 'CANCELLED', _('Cancelled')
         CANCELLED_BY_PATIENT = 'CANCELLED_PATIENT', _('Cancelled by Patient')
         CANCELLED_BY_DOCTOR = 'CANCELLED_DOCTOR', _('Cancelled by Doctor')
         NO_SHOW = 'NO_SHOW', _('Patient No Show')

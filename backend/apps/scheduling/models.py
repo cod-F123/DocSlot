@@ -98,7 +98,7 @@ class TimeSlot(models.Model):
         verbose_name= _("Start Time")
     )
     
-    end_time = models.TextField(
+    end_time = models.TimeField(
         verbose_name= _("End Time")
     )
     

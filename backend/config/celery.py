@@ -1,4 +1,5 @@
 from celery import Celery
+from celery.schedules import crontab
 import os
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings.local')
@@ -9,6 +10,11 @@ app.config_from_object('django.conf:settings', namespace='CELERY')
 
 app.autodiscover_tasks()
 
-@app.task(bind=True, ignore_result=True)
-def debug_task(self):
-    print(f'Request: {self.request!r}')
+app.conf.beat_schedule = {
+    'release-expired-slots-every-5-minutes': {
+        'task': 'apps.appointments.tasks.release_expired_slots',
+        # 'schedule': crontab(minute='*/5'), 
+        'schedule' : 60
+    },
+}
+    

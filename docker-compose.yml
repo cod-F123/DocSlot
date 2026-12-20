@@ -50,6 +50,18 @@ services:
     
     command: celery -A config worker -l info
 
+  celery_beat:
+    build:
+      context: ./backend
+    command: celery -A config beat -l info
+    volumes:
+      - ./backend:/app
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.local
+    depends_on:
+      - redis
+      - db
+
 
 volumes:
   postgres_data:
