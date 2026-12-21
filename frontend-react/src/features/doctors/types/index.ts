@@ -70,6 +70,42 @@ export interface Doctor {
   isVerified: boolean
 }
 
+/** Normalized doctor profile used by the public profile page. */
+export interface DoctorDetail extends Doctor {
+  email: string | null
+  medicalLicenseNumber: string | null
+}
+
+/** Time-slot statuses defined by `apps.scheduling.models.TimeSlot.SlotStatus`. */
+export type TimeSlotStatus = 'AVAILABLE' | 'PENDING' | 'BOOKED' | 'CANCELLED'
+
+/** Time slot as returned by the public scheduling endpoint. */
+export interface TimeSlotDto {
+  id: number
+  doctor: number
+  date: string
+  start_time: string
+  end_time: string
+  status: string
+  locked_until: string | null
+  created_at: string
+}
+
+/** Normalized time slot used by the booking UI. */
+export interface TimeSlot {
+  id: number
+  doctorId: number | null
+  /** Calendar date in `YYYY-MM-DD` format, as returned by the API. */
+  date: string
+  /** Wall-clock start time in `HH:mm:ss` format. */
+  startTime: string
+  /** Wall-clock end time in `HH:mm:ss` format. */
+  endTime: string
+  status: TimeSlotStatus
+  lockedUntil: string | null
+  createdAt: string | null
+}
+
 /** Normalized, pagination-aware doctor list. */
 export interface DoctorListResult {
   items: Doctor[]

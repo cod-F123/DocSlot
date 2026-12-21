@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, BadgeCheck } from 'lucide-react'
 import { cn } from '../../../lib/utils'
 import { doctorsMessages } from '../doctorsMessages'
@@ -18,6 +18,7 @@ function formatFee(value: number): string {
 }
 
 export function DoctorCard({ doctor }: DoctorCardProps) {
+  const location = useLocation()
   const displayName = doctor.name || doctorsMessages.card.unknownName
   const specialtyName = doctor.specialty?.name ?? null
   const fee = doctor.consultationFee
@@ -65,6 +66,7 @@ export function DoctorCard({ doctor }: DoctorCardProps) {
 
         <Link
           to={`/doctors/${doctor.id}`}
+          state={{ from: `${location.pathname}${location.search}` }}
           className={cn(
             'inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 motion-reduce:transition-none',
             focusRing,

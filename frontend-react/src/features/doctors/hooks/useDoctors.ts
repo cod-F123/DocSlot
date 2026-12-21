@@ -6,6 +6,10 @@ export const doctorQueryKeys = {
   all: ['doctors'] as const,
   list: (params: DoctorListParams) => ['doctors', 'list', params] as const,
   specialties: ['doctors', 'specialties'] as const,
+  detail: (doctorId: number | null) =>
+    ['doctors', 'detail', doctorId] as const,
+  slots: (doctorId: number | null) =>
+    ['doctors', 'detail', doctorId, 'slots'] as const,
 }
 
 export function useDoctorsQuery(params: DoctorListParams) {

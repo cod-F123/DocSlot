@@ -23,15 +23,15 @@ const SPECIALTIES_PATH = '/doctors/api/v1/specialties/'
 /** Safety cap when walking specialty pages so a bad response cannot loop forever. */
 const SPECIALTY_PAGE_LIMIT = 20
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function toOptionalString(value: unknown): string | null {
+export function toOptionalString(value: unknown): string | null {
   return typeof value === 'string' && value.trim() !== '' ? value : null
 }
 
-function toOptionalNumber(value: unknown): number | null {
+export function toOptionalNumber(value: unknown): number | null {
   if (typeof value === 'number' && Number.isFinite(value)) {
     return value
   }
@@ -44,7 +44,7 @@ function toOptionalNumber(value: unknown): number | null {
   return null
 }
 
-function parseSpecialty(value: unknown): Specialty | null {
+export function parseSpecialty(value: unknown): Specialty | null {
   if (!isRecord(value)) {
     return null
   }
@@ -94,7 +94,7 @@ function parseDoctor(value: unknown): Doctor | null {
   }
 }
 
-interface ParsedList<T> {
+export interface ParsedList<T> {
   items: T[]
   count: number
   next: string | null
@@ -105,9 +105,10 @@ interface ParsedList<T> {
  * Narrow adapter over a DRF list response. Accepts either the paginated
  * envelope or a bare array, dropping any malformed rows.
  */
-function parseList<T>(
+export function parseList<T>(
   payload: unknown,
   parseItem: (value: unknown) => T | null,
+  errorMessage = 'Unexpected response from the doctors API.',
 ): ParsedList<T> {
   const rawResults = Array.isArray(payload)
     ? payload
@@ -116,7 +117,7 @@ function parseList<T>(
       : null
 
   if (!rawResults) {
-    throw new Error('Unexpected response from the doctors API.')
+    throw new Error(errorMessage)
   }
 
   const items = rawResults.flatMap((entry) => {
