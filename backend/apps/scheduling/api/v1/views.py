@@ -23,7 +23,7 @@ class TimeSlotListApiView(generics.ListAPIView):
     permission_classes = [AllowAny]
     serializer_class = TimeSlotSerializer
     filter_backends = [DjangoFilterBackend]
-    filterset_fields = ['doctor', 'date']
+    filterset_fields = ['doctor', 'date', 'id']
 
     def get_queryset(self):
         today = timezone.now().date()
