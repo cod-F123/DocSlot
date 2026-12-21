@@ -13,5 +13,5 @@ class UserApiView(RetrieveUpdateAPIView):
     permission_classes = [IsAuthenticated]
     serializer_class = UserSerializer
     
-    def get_object(self, queryset):
+    def get_object(self):
         return self.request.user
