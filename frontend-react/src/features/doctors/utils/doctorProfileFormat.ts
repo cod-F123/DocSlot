@@ -70,8 +70,23 @@ export function formatTime(time: string): string {
   return format(parseTimeToDate(time), 'hh:mm a')
 }
 
+export function formatDateTime(value: string | null): string | null {
+  if (!value) {
+    return null
+  }
+
+  const date = new Date(value)
+  return Number.isNaN(date.getTime())
+    ? null
+    : format(date, 'MMM d, yyyy h:mm a')
+}
+
 export function formatSlotDate(dateKey: string): string {
   return format(parseDateKey(dateKey), 'EEEE, MMMM d')
+}
+
+export function formatSlotDateWithYear(dateKey: string): string {
+  return format(parseDateKey(dateKey), 'EEEE, MMMM d, yyyy')
 }
 
 export function formatShortDate(dateKey: string): string {

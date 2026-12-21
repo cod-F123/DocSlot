@@ -76,7 +76,7 @@ function parseDoctorDetail(value: unknown): DoctorDetail | null {
   }
 }
 
-function parseTimeSlot(value: unknown): TimeSlot | null {
+export function parseTimeSlot(value: unknown): TimeSlot | null {
   if (!isRecord(value)) {
     return null
   }

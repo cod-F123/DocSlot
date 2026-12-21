@@ -168,18 +168,8 @@ export function DoctorProfilePage() {
     const params = new URLSearchParams({
       slot_id: String(selectedSlot.id),
       doctor_id: String(doctorId),
-      date: selectedSlot.date,
-      start_time: selectedSlot.startTime,
     })
-    const bookingUrl = `/appointments/book?${params.toString()}`
-
-    if (isAuthenticated) {
-      navigate(bookingUrl)
-    } else {
-      navigate(`/login?redirect=${encodeURIComponent(bookingUrl)}`, {
-        state: { from: bookingUrl },
-      })
-    }
+    navigate(`/appointments/confirm?${params.toString()}`)
   }
 
   if (doctorId === null) {
