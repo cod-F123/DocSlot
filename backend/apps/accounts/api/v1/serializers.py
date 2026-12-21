@@ -35,7 +35,7 @@ class UserRegisterSerializer(serializers.ModelSerializer):
         
     class Meta:
         model = User 
-        fields = ["email", "role", "password", "password2"]
+        fields = ["email", "role", "password", "password2", "first_name", "last_name"]
 
 
 class UserSerializer(serializers.ModelSerializer):
