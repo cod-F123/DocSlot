@@ -11,6 +11,7 @@ export interface AuthContextValue {
   isLoading: boolean
   login: (credentials: LoginCredentials) => Promise<void>
   register: (data: RegisterData) => Promise<void>
+  refreshUser: () => Promise<User>
   logout: () => void
 }
 

@@ -18,6 +18,17 @@ export interface ApiUser {
   role?: UserRole
 }
 
+/**
+ * Shape returned by `GET /accounts/api/v1/me/` (`UserSerializer`).
+ * `email` is read-only and `role` is not exposed by the serializer.
+ */
+export interface AccountProfile {
+  email: string
+  first_name: string
+  last_name: string
+  full_name: string
+}
+
 export interface AuthTokens {
   access: string
   refresh: string

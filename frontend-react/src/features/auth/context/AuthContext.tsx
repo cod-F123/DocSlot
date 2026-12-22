@@ -23,11 +23,16 @@ import type {
   LoginCredentials,
   RegisterData,
   User,
+  UserRole,
 } from '../../../types/auth'
-import { authApi } from '../api/authApi'
+import { authApi, detectDoctorRole } from '../api/authApi'
 import { AuthContext, type AuthContextValue } from './authContext'
 
-function normalizeUser(raw: ApiUser, storedUser?: User | null): User {
+function normalizeUser(
+  raw: ApiUser,
+  storedUser: User | null | undefined,
+  role: UserRole,
+): User {
   const firstName = raw.first_name || storedUser?.first_name || ''
   const lastName = raw.last_name || storedUser?.last_name || ''
   const fullName = `${firstName} ${lastName}`.trim()
@@ -38,8 +43,26 @@ function normalizeUser(raw: ApiUser, storedUser?: User | null): User {
     first_name: firstName,
     last_name: lastName,
     full_name: raw.full_name || fullName || storedUser?.full_name,
-    role: raw.role ?? storedUser?.role ?? 'PATIENT',
+    role,
   }
+}
+
+async function resolveUserRole(
+  raw: ApiUser,
+  storedUser: User | null,
+): Promise<UserRole> {
+  if (raw.role) {
+    return raw.role
+  }
+
+  if (
+    storedUser &&
+    storedUser.email.toLowerCase() === raw.email.toLowerCase()
+  ) {
+    return storedUser.role
+  }
+
+  return detectDoctorRole()
 }
 
 function buildFallbackUser(email: string, storedUser: User | null): User {
@@ -92,9 +115,14 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
 
     const storedUser = getStoredUser()
-    const normalizedUser = profile
-      ? normalizeUser(profile, storedUser)
-      : buildFallbackUser(credentials.email, storedUser)
+    let normalizedUser: User
+
+    if (profile) {
+      const role = await resolveUserRole(profile, storedUser)
+      normalizedUser = normalizeUser(profile, storedUser, role)
+    } else {
+      normalizedUser = buildFallbackUser(credentials.email, storedUser)
+    }
 
     setStoredUser(normalizedUser)
     setUser(normalizedUser)
@@ -134,8 +162,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
       try {
         const profile = await authApi.getCurrentUser()
+        const storedUser = getStoredUser()
+        const role = await resolveUserRole(profile, storedUser)
+
         if (isActive) {
-          const normalizedUser = normalizeUser(profile, getStoredUser())
+          const normalizedUser = normalizeUser(profile, storedUser, role)
           setStoredUser(normalizedUser)
           setUser(normalizedUser)
         }
@@ -169,6 +200,18 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   }, [])
 
+  const refreshUser = useCallback(async () => {
+    const profile = await authApi.getCurrentUser()
+    const storedUser = getStoredUser()
+    const role = await resolveUserRole(profile, storedUser)
+    const normalizedUser = normalizeUser(profile, storedUser, role)
+
+    setStoredUser(normalizedUser)
+    setUser(normalizedUser)
+
+    return normalizedUser
+  }, [])
+
   useEffect(() => {
     if (typeof window === 'undefined') {
       return
@@ -191,9 +234,10 @@ export function AuthProvider({ children }: AuthProviderProps) {
       isLoading,
       login,
       register,
+      refreshUser,
       logout,
     }),
-    [user, isLoading, login, register, logout],
+    [user, isLoading, login, register, refreshUser, logout],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

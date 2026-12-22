@@ -12,11 +12,6 @@ export const messages = {
       description:
         'Password recovery will be available soon. Please contact support if you need help accessing your account.',
     },
-    appointments: {
-      title: 'My appointments',
-      description:
-        'View and manage your upcoming appointments. This is a placeholder for the appointments list.',
-    },
     notFound: {
       title: 'Page not found',
       description: 'The page you are looking for does not exist.',

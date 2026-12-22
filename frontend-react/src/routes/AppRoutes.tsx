@@ -1,12 +1,15 @@
 import { Route, Routes } from 'react-router-dom'
 import { AppLayout } from '../components/layout/AppLayout'
 import { LandingPage } from '../components/landing/LandingPage'
-import { AppointmentsPage } from '../features/appointments/pages/AppointmentsPage'
 import { AppointmentConfirmationPage } from '../features/appointments/pages/AppointmentConfirmationPage'
 import { AppointmentSuccessPage } from '../features/appointments/pages/AppointmentSuccessPage'
 import { ForgotPasswordPage } from '../features/auth/pages/ForgotPasswordPage'
 import { LoginPage } from '../features/auth/pages/LoginPage'
 import { RegisterPage } from '../features/auth/pages/RegisterPage'
+import { AccountLayout } from '../features/dashboard/components/AccountLayout'
+import { PatientAppointmentsPage } from '../features/dashboard/pages/PatientAppointmentsPage'
+import { PatientDashboardPage } from '../features/dashboard/pages/PatientDashboardPage'
+import { ProfileSettingsPage } from '../features/dashboard/pages/ProfileSettingsPage'
 import { DoctorProfilePage } from '../features/doctors/pages/DoctorProfilePage'
 import { DoctorsPage } from '../features/doctors/pages/DoctorsPage'
 import { NotFoundPage } from './NotFoundPage'
@@ -31,9 +34,15 @@ export function AppRoutes() {
             path="/appointments/success"
             element={<AppointmentSuccessPage />}
           />
-          <Route path="/appointments" element={<AppointmentsPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
+      </Route>
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AccountLayout />}>
+          <Route path="/dashboard" element={<PatientDashboardPage />} />
+          <Route path="/appointments" element={<PatientAppointmentsPage />} />
+          <Route path="/account/profile" element={<ProfileSettingsPage />} />
+        </Route>
       </Route>
     </Routes>
   )
