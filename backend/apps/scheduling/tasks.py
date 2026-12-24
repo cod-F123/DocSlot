@@ -39,6 +39,7 @@ def generate_slots_for_schedule_task(schedule_id : int, weeks_ahead : int = 1):
     first_target_date = today + timedelta(days= days_until_target)
     duration = timedelta(minutes= schedule.slot_duration)
     slots_to_create = []
+    slot_to_availabled = 0
     
     for week_idx in range(weeks_ahead):
         
@@ -47,12 +48,13 @@ def generate_slots_for_schedule_task(schedule_id : int, weeks_ahead : int = 1):
         current_slot_datetime = datetime.combine(target_date, schedule.start_time)
         end_slot_datetime = datetime.combine(target_date, schedule.end_time)
         
+        existing_slots = TimeSlot.objects.filter(doctor=schedule.doctor, date=target_date)
+    
         existing_starts = set(
-            TimeSlot.objects.filter(
-                doctor=schedule.doctor,
-                date=target_date
-            ).values_list('start_time', flat=True)
+            existing_slots.values_list('start_time', flat=True)
         )
+        
+        slots_to_reactivate_times = []
         
         while current_slot_datetime + duration <= end_slot_datetime:
             slot_start = current_slot_datetime.time()
@@ -60,22 +62,38 @@ def generate_slots_for_schedule_task(schedule_id : int, weeks_ahead : int = 1):
             
             is_past_today = (target_date == today and slot_start < current_time_now)
             
-            if slot_start not in existing_starts and not is_past_today:
-                slots_to_create.append(
-                    TimeSlot(
-                        doctor=schedule.doctor,
-                        date=target_date,
-                        start_time=slot_start,
-                        end_time=slot_end,
-                        status='AVAILABLE'
+            if slot_start not in existing_starts:
+                
+                if not is_past_today:
+                    slots_to_create.append(
+                        TimeSlot(
+                            doctor=schedule.doctor,
+                            date=target_date,
+                            start_time=slot_start,
+                            end_time=slot_end,
+                            status='AVAILABLE'
+                        )
                     )
-                )
-
+            
+            else:
+                
+                if not is_past_today:
+                    
+                    slots_to_reactivate_times.append(slot_start)
+                    
+                
             current_slot_datetime += duration
+        
+        if slots_to_reactivate_times:
+            updated_count = existing_slots.filter(
+                start_time__in=slots_to_reactivate_times,
+                status=TimeSlot.SlotStatus.UNAVAILABLE
+            ).update(status=TimeSlot.SlotStatus.AVAILABLE)
+            slot_to_availabled += updated_count
     
     if slots_to_create:
         TimeSlot.objects.bulk_create(slots_to_create)
     
-    return f"Created {len(slots_to_create)} slots for Doctor #{schedule.doctor_id} on target weekday {schedule.day_of_week}."
+    return f"Created or ReAvailabled {len(slots_to_create) + slot_to_availabled} slots for Doctor #{schedule.doctor_id} on target weekday {schedule.day_of_week}."
     
     

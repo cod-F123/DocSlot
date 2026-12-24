@@ -53,7 +53,7 @@ class DoctorProfileApplySerializer(serializers.ModelSerializer):
         return DoctorProfile.objects.create(user=user, **validated_data)
     
     def validate_medical_license_number(self, value):
-        if self.instance and self.instance.medical_license_number != value:
+        if self.instance and self.instance.is_verified and self.instance.medical_license_number != value:
             raise serializers.ValidationError(
                 _("Medical license number cannot be changed. Please contact admin support.")
             )
