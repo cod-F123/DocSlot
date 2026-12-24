@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from '../components/layout/AppLayout'
 import { LandingPage } from '../components/landing/LandingPage'
 import { AppointmentConfirmationPage } from '../features/appointments/pages/AppointmentConfirmationPage'
@@ -10,6 +10,11 @@ import { AccountLayout } from '../features/dashboard/components/AccountLayout'
 import { PatientAppointmentsPage } from '../features/dashboard/pages/PatientAppointmentsPage'
 import { PatientDashboardPage } from '../features/dashboard/pages/PatientDashboardPage'
 import { ProfileSettingsPage } from '../features/dashboard/pages/ProfileSettingsPage'
+import { DoctorLayout } from '../features/doctor/components/DoctorLayout'
+import { DoctorAppointmentsPage } from '../features/doctor/pages/DoctorAppointmentsPage'
+import { DoctorDashboardPage } from '../features/doctor/pages/DoctorDashboardPage'
+import { DoctorProfilePage as DoctorAccountProfilePage } from '../features/doctor/pages/DoctorProfilePage'
+import { DoctorSchedulePage } from '../features/doctor/pages/DoctorSchedulePage'
 import { DoctorProfilePage } from '../features/doctors/pages/DoctorProfilePage'
 import { DoctorsPage } from '../features/doctors/pages/DoctorsPage'
 import { NotFoundPage } from './NotFoundPage'
@@ -42,6 +47,28 @@ export function AppRoutes() {
           <Route path="/dashboard" element={<PatientDashboardPage />} />
           <Route path="/appointments" element={<PatientAppointmentsPage />} />
           <Route path="/account/profile" element={<ProfileSettingsPage />} />
+        </Route>
+      </Route>
+      <Route
+        element={
+          <ProtectedRoute allowedRoles={['DOCTOR']} redirectTo="/dashboard" />
+        }
+      >
+        <Route element={<DoctorLayout />}>
+          <Route
+            path="/doctor"
+            element={<Navigate to="/doctor/dashboard" replace />}
+          />
+          <Route path="/doctor/dashboard" element={<DoctorDashboardPage />} />
+          <Route
+            path="/doctor/appointments"
+            element={<DoctorAppointmentsPage />}
+          />
+          <Route path="/doctor/schedule" element={<DoctorSchedulePage />} />
+          <Route
+            path="/doctor/profile"
+            element={<DoctorAccountProfilePage />}
+          />
         </Route>
       </Route>
     </Routes>

@@ -106,9 +106,9 @@ export const dashboardMessages = {
     },
   },
   roleNotice: {
-    doctorTitle: 'Doctor dashboard coming soon',
+    doctorTitle: 'Doctor workspace',
     doctorDescription:
-      'This area is for patient accounts. A dedicated doctor dashboard is not available yet, so patient appointment tools are hidden here.',
+      'Doctor accounts use the dedicated doctor dashboard to manage appointments, availability and profile details.',
     genericTitle: 'This area is for patient accounts',
     genericDescription:
       'Your account type does not have access to the patient dashboard. You can still browse doctors or sign out.',

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Outlet, useNavigate } from 'react-router-dom'
+import { Navigate, Outlet, useNavigate } from 'react-router-dom'
 import { LogOut, Menu, X } from 'lucide-react'
 import { DocSlotLogo } from '../../../components/landing/DocSlotLogo'
 import { cn } from '../../../lib/utils'
@@ -36,6 +36,11 @@ export function AccountLayout() {
   const handleSignOut = () => {
     logout()
     navigate('/login', { replace: true })
+  }
+
+  // Doctors use the dedicated doctor workspace instead of the patient area.
+  if (user?.role === 'DOCTOR') {
+    return <Navigate to="/doctor/dashboard" replace />
   }
 
   const isPatient = user?.role === 'PATIENT'

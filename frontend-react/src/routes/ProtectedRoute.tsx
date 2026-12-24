@@ -5,9 +5,13 @@ import type { UserRole } from '../types/auth'
 
 interface ProtectedRouteProps {
   allowedRoles?: UserRole[]
+  redirectTo?: string
 }
 
-export function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
+export function ProtectedRoute({
+  allowedRoles,
+  redirectTo = '/',
+}: ProtectedRouteProps) {
   const { user, isAuthenticated, isLoading } = useAuth()
   const location = useLocation()
 
@@ -28,7 +32,7 @@ export function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
   }
 
   if (allowedRoles && user && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/" replace />
+    return <Navigate to={redirectTo} replace />
   }
 
   return <Outlet />

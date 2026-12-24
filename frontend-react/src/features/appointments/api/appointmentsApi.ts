@@ -53,7 +53,9 @@ export function isApiNotFoundError(error: unknown): boolean {
   return axios.isAxiosError(error) && error.response?.status === 404
 }
 
-function parseAppointmentStatus(value: unknown): AppointmentStatus | null {
+export function parseAppointmentStatus(
+  value: unknown,
+): AppointmentStatus | null {
   if (
     typeof value === 'string' &&
     APPOINTMENT_STATUSES.includes(value as AppointmentStatus)
@@ -89,7 +91,9 @@ function parseAppointmentBookingResponse(
   }
 }
 
-function parseAppointmentPatient(value: unknown): AppointmentPatient | null {
+export function parseAppointmentPatient(
+  value: unknown,
+): AppointmentPatient | null {
   if (!isRecord(value)) {
     return null
   }
