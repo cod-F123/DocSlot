@@ -33,7 +33,7 @@ class AppointmentApiViewSet(
         )
 
         if hasattr(user, "doctor_profile"):
-            return queryset.filter(time_slot__doctor=user.doctor_profile)
+            return queryset.filter(time_slot__doctor=user.doctor_profile).exclude(status= Appointment.Status.PENDING)
 
         return queryset.filter(patient=user)
 

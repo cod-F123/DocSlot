@@ -81,6 +81,8 @@ class TimeSlot(models.Model):
         PENDING = 'PENDING', _('Pending Payment / Locked')
         BOOKED = 'BOOKED', _('Booked')
         CANCELLED = 'CANCELLED', _('Cancelled')
+        EXPIRED = 'EXPIRED', _('Expired')
+        UNAVAILABLE = 'UNAVAILABLE', _('Unavailable')
     
     doctor = models.ForeignKey(
         DoctorProfile,
