@@ -54,8 +54,6 @@ export const landingNavigation = {
     { label: 'For Doctors', to: '/#for-doctors' },
     { label: 'About Us', to: '/#about' },
   ] satisfies LandingLink[],
-  login: { label: 'Log in', to: '/login' } satisfies LandingLink,
-  getStarted: { label: 'Get Started', to: '/register' } satisfies LandingLink,
 }
 
 export const heroContent = {

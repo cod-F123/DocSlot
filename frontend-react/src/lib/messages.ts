@@ -3,8 +3,11 @@ export const messages = {
   navigation: {
     doctors: 'Doctors',
     appointments: 'Appointments',
-    login: 'Log in',
-    register: 'Sign up',
+    getStarted: 'Get Started',
+    mainLabel: 'Main navigation',
+    mobileLabel: 'Mobile navigation',
+    openMenu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
   },
   pages: {
     forgotPassword: {
